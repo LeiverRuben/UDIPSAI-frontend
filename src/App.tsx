@@ -1,5 +1,6 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import SignIn from "./pages/AuthPages/SignIn";
+import SignUp from "./pages/AuthPages/SignUp"; // <--- 1. AGREGADO AQUÍ
 import NuevosPacientes from "./pages/Pacientes/NuevosPacientes";
 import EditarPacientes from "./pages/Pacientes/EditarPacientes";
 import AppLayout from "./layout/AppLayout";
@@ -24,6 +25,10 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import ListaPasantes from "./pages/Pasantes/ListaPasantes";
 import NuevosPasantes from "./pages/Pasantes/NuevosPasantes";
 import EditarPasantes from "./pages/Pasantes/EditarPasantes";
+import GamePlayer from "./pages/Juegos/GamePlayer";
+import Tests from "./pages/Tests/Tests";
+import JuegosList from "./pages/Juegos/JuegosList";
+import SubirRecursos from "./pages/Resources/SubirRecursos";
 
 export default function App() {
   return (
@@ -32,7 +37,7 @@ export default function App() {
         <Router>
           <ScrollToTop />
           <Routes>
-            
+
             {/* Protected Dashboard Layout */}
             <Route element={<ProtectedRoute />}>
               <Route element={<AppLayout />}>
@@ -70,11 +75,20 @@ export default function App() {
                 {/* Wais */}
                 <Route path="wais" element={<Wais />} />
 
+                {/* Juegos */}
+                <Route path="juegos" element={<JuegosList />} />
+                <Route path="juegos/:id" element={<GamePlayer />} />
+
+                {/* Tests & Resources */}
+                <Route path="tests" element={<Tests />} />
+                <Route path="subir-recursos" element={<SubirRecursos />} />
+
               </Route>
             </Route>
 
             {/* Public Auth Layout */}
             <Route path="signin" element={<SignIn />} />
+            <Route path="signup" element={<SignUp />} />
 
             {/* Fallback Route */}
             <Route path="*" element={<NotFound />} />

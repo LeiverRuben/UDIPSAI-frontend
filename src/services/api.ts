@@ -62,12 +62,12 @@ api.interceptors.response.use(
         });
 
         const { accessToken, refreshToken: newRefreshToken } = rs.data;
-        
+
         localStorage.setItem("accessToken", accessToken);
         localStorage.setItem("refreshToken", newRefreshToken);
-        
+
         api.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
-        
+
         processQueue(null, accessToken);
         return api(originalConfig);
       } catch (_error) {
@@ -83,8 +83,12 @@ api.interceptors.response.use(
     }
 
     if (error.response?.status !== 401) {
+      // Check if the request explicitly asked to skip the global error handler
+      // @ts-ignore
+      if (!originalConfig.skipErrorHandler) {
         const errorMessage = error.response?.data?.message || 'Ocurrió un error inesperado';
         toast.error(errorMessage);
+      }
     }
 
     return Promise.reject(error);

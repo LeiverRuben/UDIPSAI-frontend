@@ -9,10 +9,18 @@ export default defineConfig({
     svgr({
       svgrOptions: {
         icon: true,
-        // This will transform your SVG to a React component
-        exportType: "named",
-        namedExport: "ReactComponent",
+        // Mantenemos esto limpio para evitar el error de "ReactComponent"
       },
     }),
   ],
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080', // <--- Aquí apuntamos a tu Backend Java
+        changeOrigin: true,
+        secure: false,
+      }
+    }
+  }
 });
